@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "MeDo Mobile Store",
+  "short_name": "MeDo",
+  "description": "MeDo Mobile Store — smartphones, accessories and mobile repair in 6th of October City.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e1820",
+  "theme_color": "#0e1820",
+  "icons": [
+    {"src": "/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

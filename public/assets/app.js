@@ -16,7 +16,7 @@ const lab = k => esc(t(k) ?? cats()[k]);
 const $ = s => document.querySelector(s);
 const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } };
-const ID_RE = /^[a-z0-9-]{1,32}$/;
+const ID_RE = /^[a-z0-9-]{1,96}$/;
 const PHONE_OK = b => b.on && /^\d{11,15}$/.test(b.phone);
 const AB = () => BR.filter(PHONE_OK);
 const wa = (m, ph) => "https://wa.me/" + encodeURIComponent(ph) + "?text=" + encodeURIComponent(m);
@@ -55,30 +55,51 @@ async function syncSupabase() {
   if (!cfg?.url || !cfg?.anonKey) return;
   try {
     const headers = {apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey};
-    const [productRes, branchRes] = await Promise.all([
-      fetch(cfg.url + "/rest/v1/products?select=*&active=eq.true&order=created_at.desc", {headers}),
-      fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort_order.asc", {headers})
+    const [productRes, branchRes, settingsRes, heroRes] = await Promise.all([
+      fetch(cfg.url + "/rest/v1/products?select=slug,brand,name_en,name_ar,description_en,description_ar,specs,storage,condition,price,price_verified,stock_status,featured,published,sort,category:categories(slug),images:product_images(path,position)&published=eq.true&order=sort.asc", {headers}),
+      fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort.asc", {headers}),
+      fetch(cfg.url + "/rest/v1/site_settings?select=*&id=eq.1", {headers}),
+      fetch(cfg.url + "/rest/v1/homepage_hero?select=config&id=eq.published", {headers})
     ]);
-    if (!productRes.ok || !branchRes.ok) throw new Error("Unable to load Supabase content");
-    const [rows, liveBranches] = await Promise.all([productRes.json(), branchRes.json()]);
-
-    if (Array.isArray(rows) && rows.length) {
-      P = rows.filter(p => ID_RE.test(p.id)).map(p => ({
-        id: p.id, c: p.category, n: {en: p.name_en, ar: p.name_ar}, b: p.brand || "Other",
-        cond: "new", st: "", f: p.featured ? 1 : 0, sp: p.specs || "", price: p.price,
-        verified: p.price != null, stock: p.stock, demo: false, img: p.image_url || (ID_RE.test(p.id) ? `/img/${p.id}.webp` : "")
-      }));
+    if (!productRes.ok || !branchRes.ok || !settingsRes.ok || !heroRes.ok) throw new Error("Unable to load Supabase content");
+    const [rows, liveBranches, settingsRows, heroRows] = await Promise.all([productRes.json(), branchRes.json(), settingsRes.json(), heroRes.json()]);
+    const settings = settingsRows?.[0];
+    const hero = heroRows?.[0]?.config;
+    if (hero && typeof hero === "object") {
+      for (const lang of ["en","ar"]) {
+        if (hero[lang] && typeof hero[lang] === "object") Object.assign(D[lang], hero[lang]);
+      }
     }
-
+    if (settings) {
+      C.name = settings.store_name || C.name;
+      C.wa = settings.whatsapp || C.wa;
+      C.phone = settings.whatsapp ? "+" + settings.whatsapp : C.phone;
+      C.email = settings.email || C.email;
+      CITY.en = settings.city_en || CITY.en;
+      CITY.ar = settings.city_ar || CITY.ar;
+    }
+    if (Array.isArray(rows)) {
+      P = rows.filter(p => ID_RE.test(p.slug || "")).map(p => {
+        const image = (p.images || []).slice().sort((a,b) => (a.position || 0) - (b.position || 0))[0];
+        const imagePath = image?.path || "";
+        const img = imagePath.startsWith("/img/") ? imagePath :
+          (imagePath ? cfg.url + "/storage/v1/object/public/product-images/" + imagePath : "");
+        return {
+          id: p.slug, c: p.category?.slug || "accessories", n: {en: p.name_en, ar: p.name_ar}, desc: {en: p.description_en || "", ar: p.description_ar || ""},
+          b: p.brand || "Other", cond: p.condition || "new", st: p.storage || "",
+          f: p.featured ? 1 : 0, sp: p.specs || "", price: p.price,
+          verified: p.price_verified === true, stock: ({in_stock:{en:"In stock",ar:"متوفر"},low:{en:"Low stock",ar:"كمية محدودة"},out:{en:"Out of stock",ar:"غير متوفر"}}[p.stock_status] || null), demo: false, img
+        };
+      });
+    }
     if (Array.isArray(liveBranches)) {
       BR = liveBranches.map(b => ({
         id: b.id, on: b.active !== false,
         name: {en: b.name_en, ar: b.name_ar}, phone: b.phone,
-        address: b.address ? {en: b.address, ar: b.address} : null,
+        address: {en: b.address_en || "", ar: b.address_ar || ""},
         map: null, mapQ: b.map_query || ""
       })).filter(b => PHONE_OK(b));
     }
-
     route();
   } catch (error) {
     console.warn("Supabase storefront sync fallback:", error);
@@ -100,7 +121,7 @@ const WAICON = I("wa");
 
 /* ---------- layout ---------- */
 const NAV = [["#/","home"],["#/products","products"],["#/repair","repair"],["#/about","about"],["#/contact","contact"]];
-const brand = () => `<a class="brand" href="#/"><img src="/img/logo.png" width="44" height="44" alt=""><span><b>MeDo</b> Mobile Store</span></a>`;
+const brand = () => `<a class="brand" href="#/"><img src="/img/logo.png" width="44" height="44" alt=""><span><b>${esc(C.name.split(" ")[0] || "MeDo")}</b>${esc(C.name.split(" ").slice(1).join(" ") || "Mobile Store")}</span></a>`;
 const head = h => `<header class="hdr"><div class="w hd">${brand()}
 <nav id="nv" aria-label="${T("menu")}">${NAV.map(([a,k]) => `<a href="${a}"${(h === a || (a !== "#/" && h.startsWith(a))) ? ' aria-current="page"' : ""}>${lab(k)}</a>`).join("")}</nav>
 <div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-l="en" aria-pressed="${L === "en"}">EN</button><button type="button" data-l="ar" lang="ar" aria-pressed="${L === "ar"}">ع</button></div>
@@ -199,7 +220,7 @@ const row = (k, v) => v ? `<dt>${T(k)}</dt><dd>${v}</dd>` : "";
 const det = id => { const p = byId(id);
   if (!p) return `<section class="sec"><div class="w"><p>${T("nf")}</p><a class="btn btn-o" href="#/products">${T("back")}</a></div></section>`;
   return `<section class="sec"><div class="w"><a class="bk" href="#/products">${I("back")}<span>${T("back")}</span></a><div class="det">
-<div class="det-img">${thumb(p, true)}</div><div><p class="pc-br">${esc(p.b === "Other" ? cats()[p.c] : p.b)}</p><h1 class="pt">${N(p)}</h1>${p.demo ? `<p class="note">${T("demoNote")}</p>` : ""}
+<div class="det-img">${thumb(p, true)}</div><div><p class="pc-br">${esc(p.b === "Other" ? cats()[p.c] : p.b)}</p><h1 class="pt">${N(p)}</h1>${p.desc?.[L] ? `<p class="mu">${esc(p.desc[L])}</p>` : ""}${p.demo ? `<p class="note">${T("demoNote")}</p>` : ""}
 <dl class="spec">${row("catL", esc(cats()[p.c]))}${row("cond", p.cond !== "na" ? T(p.cond) : "")}${row("storage", p.st && `<bdi dir="ltr">${esc(p.st)}</bdi>`)}${row("spec", p.sp && `<bdi dir="ltr">${esc(p.sp)}</bdi>`)}${row("price", priceHtml(p))}${row("avail", stockTxt(p))}${row("ref", `<bdi dir="ltr">${esc(p.id)}</bdi>`)}</dl>
 ${wp(p, WAICON + `<span>${T("ask")}</span>`, "btn btn-wa btn-lg")}</div></div></div></section>`; };
 
@@ -328,4 +349,5 @@ dlg.addEventListener("close", () => { W = null; dlg.innerHTML = ""; });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 route();
 syncSupabase();
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("MeDo offline support unavailable:", error)));
 })();
