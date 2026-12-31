@@ -1,3 +1,7 @@
+-- LEGACY / DO NOT RUN AGAINST THE CONNECTED PRODUCTION PROJECT
+-- This starter schema predates the live database and does not match its UUID/category_id/published/product_images model.
+-- The live project already has populated tables, RLS policies, storage, and admin roles. Use reviewed migrations only.
+
 -- MeDo Mobile Store: run this entire script in Supabase SQL Editor.
 -- Admin access is restricted to medomobilestore@gmail.com.
 create extension if not exists pgcrypto;
