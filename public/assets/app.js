@@ -16,7 +16,7 @@ const lab = k => esc(t(k) ?? cats()[k]);
 const $ = s => document.querySelector(s);
 const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } };
-const ID_RE = /^[a-z0-9-]{1,32}$/;
+const ID_RE = /^[a-z0-9-]{1,96}$/;
 const PHONE_OK = b => b.on && /^\d{11,15}$/.test(b.phone);
 const AB = () => BR.filter(PHONE_OK);
 const wa = (m, ph) => "https://wa.me/" + encodeURIComponent(ph) + "?text=" + encodeURIComponent(m);
@@ -56,29 +56,33 @@ async function syncSupabase() {
   try {
     const headers = {apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey};
     const [productRes, branchRes] = await Promise.all([
-      fetch(cfg.url + "/rest/v1/products?select=*&active=eq.true&order=created_at.desc", {headers}),
-      fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort_order.asc", {headers})
+      fetch(cfg.url + "/rest/v1/products?select=slug,brand,name_en,name_ar,specs,storage,condition,price,price_verified,stock_status,featured,published,sort,category:categories(slug),images:product_images(path,position)&published=eq.true&order=sort.asc", {headers}),
+      fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort.asc", {headers})
     ]);
     if (!productRes.ok || !branchRes.ok) throw new Error("Unable to load Supabase content");
     const [rows, liveBranches] = await Promise.all([productRes.json(), branchRes.json()]);
-
-    if (Array.isArray(rows) && rows.length) {
-      P = rows.filter(p => ID_RE.test(p.id)).map(p => ({
-        id: p.id, c: p.category, n: {en: p.name_en, ar: p.name_ar}, b: p.brand || "Other",
-        cond: "new", st: "", f: p.featured ? 1 : 0, sp: p.specs || "", price: p.price,
-        verified: p.price != null, stock: p.stock, demo: false, img: p.image_url || (ID_RE.test(p.id) ? `/img/${p.id}.webp` : "")
-      }));
+    if (Array.isArray(rows)) {
+      P = rows.filter(p => ID_RE.test(p.slug || "")).map(p => {
+        const image = (p.images || []).slice().sort((a,b) => (a.position || 0) - (b.position || 0))[0];
+        const imagePath = image?.path || "";
+        const img = imagePath.startsWith("/img/") ? imagePath :
+          (imagePath ? cfg.url + "/storage/v1/object/public/product-images/" + imagePath : "");
+        return {
+          id: p.slug, c: p.category?.slug || "accessories", n: {en: p.name_en, ar: p.name_ar},
+          b: p.brand || "Other", cond: p.condition || "new", st: p.storage || "",
+          f: p.featured ? 1 : 0, sp: p.specs || "", price: p.price,
+          verified: p.price_verified === true, stock: p.stock_status || "ask", demo: false, img
+        };
+      });
     }
-
     if (Array.isArray(liveBranches)) {
       BR = liveBranches.map(b => ({
         id: b.id, on: b.active !== false,
         name: {en: b.name_en, ar: b.name_ar}, phone: b.phone,
-        address: b.address ? {en: b.address, ar: b.address} : null,
+        address: {en: b.address_en || "", ar: b.address_ar || ""},
         map: null, mapQ: b.map_query || ""
       })).filter(b => PHONE_OK(b));
     }
-
     route();
   } catch (error) {
     console.warn("Supabase storefront sync fallback:", error);
