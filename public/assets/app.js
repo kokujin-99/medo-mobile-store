@@ -55,14 +55,21 @@ async function syncSupabase() {
   if (!cfg?.url || !cfg?.anonKey) return;
   try {
     const headers = {apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey};
-    const [productRes, branchRes, settingsRes] = await Promise.all([
+    const [productRes, branchRes, settingsRes, heroRes] = await Promise.all([
       fetch(cfg.url + "/rest/v1/products?select=slug,brand,name_en,name_ar,specs,storage,condition,price,price_verified,stock_status,featured,published,sort,category:categories(slug),images:product_images(path,position)&published=eq.true&order=sort.asc", {headers}),
       fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort.asc", {headers}),
-      fetch(cfg.url + "/rest/v1/site_settings?select=*&id=eq.1", {headers})
+      fetch(cfg.url + "/rest/v1/site_settings?select=*&id=eq.1", {headers}),
+      fetch(cfg.url + "/rest/v1/homepage_hero?select=config&id=eq.published", {headers})
     ]);
-    if (!productRes.ok || !branchRes.ok || !settingsRes.ok) throw new Error("Unable to load Supabase content");
-    const [rows, liveBranches, settingsRows] = await Promise.all([productRes.json(), branchRes.json(), settingsRes.json()]);
+    if (!productRes.ok || !branchRes.ok || !settingsRes.ok || !heroRes.ok) throw new Error("Unable to load Supabase content");
+    const [rows, liveBranches, settingsRows, heroRows] = await Promise.all([productRes.json(), branchRes.json(), settingsRes.json(), heroRes.json()]);
     const settings = settingsRows?.[0];
+    const hero = heroRows?.[0]?.config;
+    if (hero && typeof hero === "object") {
+      for (const lang of ["en","ar"]) {
+        if (hero[lang] && typeof hero[lang] === "object") Object.assign(D[lang], hero[lang]);
+      }
+    }
     if (settings) {
       C.name = settings.store_name || C.name;
       C.wa = settings.whatsapp || C.wa;
