@@ -55,12 +55,22 @@ async function syncSupabase() {
   if (!cfg?.url || !cfg?.anonKey) return;
   try {
     const headers = {apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey};
-    const [productRes, branchRes] = await Promise.all([
+    const [productRes, branchRes, settingsRes] = await Promise.all([
       fetch(cfg.url + "/rest/v1/products?select=slug,brand,name_en,name_ar,specs,storage,condition,price,price_verified,stock_status,featured,published,sort,category:categories(slug),images:product_images(path,position)&published=eq.true&order=sort.asc", {headers}),
-      fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort.asc", {headers})
+      fetch(cfg.url + "/rest/v1/branches?select=*&active=eq.true&order=sort.asc", {headers}),
+      fetch(cfg.url + "/rest/v1/site_settings?select=*&id=eq.1", {headers})
     ]);
-    if (!productRes.ok || !branchRes.ok) throw new Error("Unable to load Supabase content");
-    const [rows, liveBranches] = await Promise.all([productRes.json(), branchRes.json()]);
+    if (!productRes.ok || !branchRes.ok || !settingsRes.ok) throw new Error("Unable to load Supabase content");
+    const [rows, liveBranches, settingsRows] = await Promise.all([productRes.json(), branchRes.json(), settingsRes.json()]);
+    const settings = settingsRows?.[0];
+    if (settings) {
+      C.name = settings.store_name || C.name;
+      C.wa = settings.whatsapp || C.wa;
+      C.phone = settings.whatsapp ? "+" + settings.whatsapp : C.phone;
+      C.email = settings.email || C.email;
+      CITY.en = settings.city_en || CITY.en;
+      CITY.ar = settings.city_ar || CITY.ar;
+    }
     if (Array.isArray(rows)) {
       P = rows.filter(p => ID_RE.test(p.slug || "")).map(p => {
         const image = (p.images || []).slice().sort((a,b) => (a.position || 0) - (b.position || 0))[0];
@@ -104,7 +114,7 @@ const WAICON = I("wa");
 
 /* ---------- layout ---------- */
 const NAV = [["#/","home"],["#/products","products"],["#/repair","repair"],["#/about","about"],["#/contact","contact"]];
-const brand = () => `<a class="brand" href="#/"><img src="/img/logo.png" width="44" height="44" alt=""><span><b>MeDo</b> Mobile Store</span></a>`;
+const brand = () => `<a class="brand" href="#/"><img src="/img/logo.png" width="44" height="44" alt=""><span><b>${esc(C.name.split(" ")[0] || "MeDo")}</b>${esc(C.name.split(" ").slice(1).join(" ") || "Mobile Store")}</span></a>`;
 const head = h => `<header class="hdr"><div class="w hd">${brand()}
 <nav id="nv" aria-label="${T("menu")}">${NAV.map(([a,k]) => `<a href="${a}"${(h === a || (a !== "#/" && h.startsWith(a))) ? ' aria-current="page"' : ""}>${lab(k)}</a>`).join("")}</nav>
 <div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-l="en" aria-pressed="${L === "en"}">EN</button><button type="button" data-l="ar" lang="ar" aria-pressed="${L === "ar"}">ع</button></div>
