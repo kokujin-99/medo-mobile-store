@@ -81,7 +81,7 @@ async function syncSupabase() {
           id: p.slug, c: p.category?.slug || "accessories", n: {en: p.name_en, ar: p.name_ar},
           b: p.brand || "Other", cond: p.condition || "new", st: p.storage || "",
           f: p.featured ? 1 : 0, sp: p.specs || "", price: p.price,
-          verified: p.price_verified === true, stock: p.stock_status || "ask", demo: false, img
+          verified: p.price_verified === true, stock: ({in_stock:{en:"In stock",ar:"متوفر"},low:{en:"Low stock",ar:"كمية محدودة"},out:{en:"Out of stock",ar:"غير متوفر"}}[p.stock_status] || null), demo: false, img
         };
       });
     }
