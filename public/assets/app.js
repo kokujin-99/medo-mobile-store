@@ -85,7 +85,7 @@ async function syncSupabase() {
         const img = imagePath.startsWith("/img/") ? imagePath :
           (imagePath ? cfg.url + "/storage/v1/object/public/product-images/" + imagePath : "");
         return {
-          id: p.slug, c: p.category?.slug || "accessories", n: {en: p.name_en, ar: p.name_ar},
+          id: p.slug, c: p.category?.slug || "accessories", n: {en: p.name_en, ar: p.name_ar}, desc: {en: p.description_en || "", ar: p.description_ar || ""},
           b: p.brand || "Other", cond: p.condition || "new", st: p.storage || "",
           f: p.featured ? 1 : 0, sp: p.specs || "", price: p.price,
           verified: p.price_verified === true, stock: ({in_stock:{en:"In stock",ar:"متوفر"},low:{en:"Low stock",ar:"كمية محدودة"},out:{en:"Out of stock",ar:"غير متوفر"}}[p.stock_status] || null), demo: false, img
@@ -220,7 +220,7 @@ const row = (k, v) => v ? `<dt>${T(k)}</dt><dd>${v}</dd>` : "";
 const det = id => { const p = byId(id);
   if (!p) return `<section class="sec"><div class="w"><p>${T("nf")}</p><a class="btn btn-o" href="#/products">${T("back")}</a></div></section>`;
   return `<section class="sec"><div class="w"><a class="bk" href="#/products">${I("back")}<span>${T("back")}</span></a><div class="det">
-<div class="det-img">${thumb(p, true)}</div><div><p class="pc-br">${esc(p.b === "Other" ? cats()[p.c] : p.b)}</p><h1 class="pt">${N(p)}</h1>${p.demo ? `<p class="note">${T("demoNote")}</p>` : ""}
+<div class="det-img">${thumb(p, true)}</div><div><p class="pc-br">${esc(p.b === "Other" ? cats()[p.c] : p.b)}</p><h1 class="pt">${N(p)}</h1>${p.desc?.[L] ? `<p class="mu">${esc(p.desc[L])}</p>` : ""}${p.demo ? `<p class="note">${T("demoNote")}</p>` : ""}
 <dl class="spec">${row("catL", esc(cats()[p.c]))}${row("cond", p.cond !== "na" ? T(p.cond) : "")}${row("storage", p.st && `<bdi dir="ltr">${esc(p.st)}</bdi>`)}${row("spec", p.sp && `<bdi dir="ltr">${esc(p.sp)}</bdi>`)}${row("price", priceHtml(p))}${row("avail", stockTxt(p))}${row("ref", `<bdi dir="ltr">${esc(p.id)}</bdi>`)}</dl>
 ${wp(p, WAICON + `<span>${T("ask")}</span>`, "btn btn-wa btn-lg")}</div></div></div></section>`; };
 
