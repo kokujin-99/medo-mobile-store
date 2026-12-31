@@ -332,4 +332,5 @@ dlg.addEventListener("close", () => { W = null; dlg.innerHTML = ""; });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 route();
 syncSupabase();
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("MeDo offline support unavailable:", error)));
 })();
