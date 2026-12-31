@@ -1,0 +1,20 @@
+name: Validate MeDo frontend
+on:
+  push:
+    branches:
+      - fix/live-store-admin-integration
+  pull_request:
+    branches:
+      - main
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check public/assets/app.js
+          node --check public/assets/admin.js
+          node --check public/sw.js
+      - name: Validate web app manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('public/manifest.webmanifest','utf8'))"
