@@ -9,7 +9,8 @@ const img = useImg();
 const wizard = useWizard();
 const config = useRuntimeConfig();
 
-const { data: feat } = await useFetch<ProductList>("/api/products", { key: "featured", query: { featured: "1", per: 8 } });\nconst { data: heroConfig } = await useFetch<{title_en?:string;title_ar?:string;lead_en?:string;lead_ar?:string;core?:string;floating?:string[]}>("/api/homepage-hero", { key: "homepage-hero" });
+const { data: feat } = await useFetch<ProductList>("/api/products", { key: "featured", query: { featured: "1", per: 8 } });
+const { data: heroConfig } = await useFetch<{title_en?:string;title_ar?:string;lead_en?:string;lead_ar?:string;core?:string;floating?:string[]}>("/api/homepage-hero", { key: "homepage-hero" });
 const featured = computed(() => feat.value?.items || []);
 const ringImgs = computed(() => featured.value.filter((p) => p.images[0]).slice(0, 7).map((p) => img(p.images[0]!.path)));
 
@@ -25,7 +26,7 @@ onMounted(() => {
   }, 4200);
 });
 onBeforeUnmount(() => clearInterval(timer));
-const heroImage = (path?: string) => !path ? "" : /^https?:\\/\\//i.test(path) || path.startsWith("/") ? path : img(path);
+const heroImage = (path?: string) => !path ? "" : /^https?:\/\//i.test(path) || path.startsWith("/") ? path : img(path);
 const core = computed(() => heroImage(heroConfig.value?.core) || ringImgs.value[3 + idx.value] || ringImgs.value[0]);
 const satellites = computed(() => [0,1,2].map(i => heroImage(heroConfig.value?.floating?.[i]) || ringImgs.value[i] || "")); 
 const heroTitle = computed(() => (locale.value === "ar" ? heroConfig.value?.title_ar : heroConfig.value?.title_en) || t("home.title"));
