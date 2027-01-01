@@ -123,6 +123,9 @@ export default defineNuxtConfig({
     "/api/admin/products/*/images": {
       security: { xssValidator: false, requestSizeLimiter: { maxUploadFileRequestInBytes: 26_000_000, maxRequestSizeInBytes: 26_000_000 } },
     },
+    "/api/admin/homepage-hero/upload": {
+      security: { xssValidator: false, requestSizeLimiter: { maxUploadFileRequestInBytes: 9_000_000, maxRequestSizeInBytes: 9_000_000 } },
+    },
     "/sw.js": { headers: { "Cache-Control": "no-cache", "Service-Worker-Allowed": "/" } },
     "/site.webmanifest": { headers: { "Cache-Control": "public, max-age=3600", "Content-Type": "application/manifest+json" } },
     "/icons/**": { headers: { "Cache-Control": "public, max-age=604800" } },
