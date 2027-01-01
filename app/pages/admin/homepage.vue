@@ -45,7 +45,8 @@ async function save(publish:boolean){
    <div v-for="(name,i) in imageFields" :key="name" style="grid-column:1/-1">
     <label>{{name}}</label>
     <input v-if="i===0" v-model="form.core" dir="ltr" placeholder="https://... or folder/image.webp" />
-    <input v-else v-model="form.floating[i-1]" dir="ltr" placeholder="https://... or folder/image.webp" />\n    <input type="file" accept="image/*" :disabled="busy" @change="uploadImage($event,i)" />
+    <input v-else v-model="form.floating[i-1]" dir="ltr" placeholder="https://... or folder/image.webp" />
+    <input type="file" accept="image/*" :disabled="busy" @change="uploadImage($event,i)" />
     <img v-if="images[i]" :src="imageUrl(images[i])" alt="Hero image preview" style="width:130px;height:100px;object-fit:cover;border-radius:10px;margin-top:8px" />
    </div>
    <div class="row" style="grid-column:1/-1;gap:10px;flex-wrap:wrap">
