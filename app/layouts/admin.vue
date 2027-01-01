@@ -10,13 +10,13 @@ const newCount = useState<number>("adm-new", () => 0);
 const nav = computed(() => [
   { to: "/admin", icon: "chart", label: t("nav.dashboard"), exact: true },
   { to: "/admin/products", icon: "bag", label: t("nav.products") },
-  { to: "/admin/homepage", icon: "grid", label: "Homepage" },
   { to: "/admin/inquiries", icon: "inbox", label: t("nav.inquiries"), count: newCount.value },
   { to: "/admin/categories", icon: "grid", label: t("nav.categories") },
   { to: "/admin/branches", icon: "store", label: t("nav.branches") },
   ...(user.value?.role === "owner"
     ? [
         { to: "/admin/settings", icon: "settings", label: t("nav.settings") },
+        { to: "/admin/homepage", icon: "grid", label: "Homepage" },
         { to: "/admin/users", icon: "users", label: t("nav.admins") },
         { to: "/admin/audit", icon: "shield", label: t("nav.audit") },
       ]
