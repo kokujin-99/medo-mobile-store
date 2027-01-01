@@ -9,7 +9,8 @@ const { pref, set } = useTheme();
 const newCount = useState<number>("adm-new", () => 0);
 const nav = computed(() => [
   { to: "/admin", icon: "chart", label: t("nav.dashboard"), exact: true },
-  { to: "/admin/products", icon: "bag", label: t("nav.products") },\n  { to: "/admin/homepage", icon: "grid", label: "Homepage" },
+  { to: "/admin/products", icon: "bag", label: t("nav.products") },
+  { to: "/admin/homepage", icon: "grid", label: "Homepage" },
   { to: "/admin/inquiries", icon: "inbox", label: t("nav.inquiries"), count: newCount.value },
   { to: "/admin/categories", icon: "grid", label: t("nav.categories") },
   { to: "/admin/branches", icon: "store", label: t("nav.branches") },
