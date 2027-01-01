@@ -29,6 +29,8 @@ jobs:
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name "$archive" -exec rm -rf {} +
           cp -a "$source_dir"/. .
           rm -f "$archive"
+          # Keep the repository's existing workflow; the GitHub App cannot push workflow-file changes.
+          rm -f .github/workflows/ci.yml
           test -f package.json
           test -f nuxt.config.ts || test -f nuxt.config.js
 
