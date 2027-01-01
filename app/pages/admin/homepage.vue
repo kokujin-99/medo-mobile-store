@@ -15,6 +15,19 @@ onMounted(async()=>{
  Object.assign(form,blank(),result?.config||{});
  form.floating=[result?.config?.floating?.[0]||"",result?.config?.floating?.[1]||"",result?.config?.floating?.[2]||""];
 });
+async function uploadImage(event:Event,index:number){
+ const target=event.target as HTMLInputElement;
+ const file=target.files?.[0];
+ if(!file)return;
+ const data=new FormData();
+ data.append("file",file);
+ busy.value=true;
+ try{
+  const result=await api<{path:string}>("/api/admin/homepage-hero/upload",{method:"POST",body:data});
+  if(index===0)form.core=result.path; else form.floating[index-1]=result.path;
+  toast.push("Image uploaded. Save or publish to apply it.");
+ }finally{busy.value=false;target.value="";}
+}
 async function save(publish:boolean){
  busy.value=true;
  try{await api("/api/admin/homepage-hero",{method:"PUT",body:{config:{...form},publish}});toast.push(publish?"Homepage published successfully.":"Draft saved.");}
@@ -32,7 +45,7 @@ async function save(publish:boolean){
    <div v-for="(name,i) in imageFields" :key="name" style="grid-column:1/-1">
     <label>{{name}}</label>
     <input v-if="i===0" v-model="form.core" dir="ltr" placeholder="https://... or folder/image.webp" />
-    <input v-else v-model="form.floating[i-1]" dir="ltr" placeholder="https://... or folder/image.webp" />
+    <input v-else v-model="form.floating[i-1]" dir="ltr" placeholder="https://... or folder/image.webp" />\n    <input type="file" accept="image/*" :disabled="busy" @change="uploadImage($event,i)" />
     <img v-if="images[i]" :src="imageUrl(images[i])" alt="Hero image preview" style="width:130px;height:100px;object-fit:cover;border-radius:10px;margin-top:8px" />
    </div>
    <div class="row" style="grid-column:1/-1;gap:10px;flex-wrap:wrap">
