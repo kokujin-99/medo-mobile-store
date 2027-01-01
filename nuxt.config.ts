@@ -56,6 +56,8 @@ export default defineNuxtConfig({
     },
     public: {
       siteUrl,
+      supabaseUrl,
+      supabaseAnonKey: process.env.NUXT_SUPABASE_ANON_KEY || "",
       imageBase: supabaseUrl ? `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/product-images` : "",
     },
   },
