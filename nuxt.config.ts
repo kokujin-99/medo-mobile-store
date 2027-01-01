@@ -85,7 +85,7 @@ export default defineNuxtConfig({
         "style-src": ["'self'", "'unsafe-inline'"],
         "img-src": ["'self'", "data:", "blob:", ...(supabaseOrigin ? [supabaseOrigin] : [])],
         "font-src": ["'self'"],
-        "connect-src": ["'self'", ...(isDev ? ["ws:", "wss:"] : [])],
+        "connect-src": ["'self'", ...(supabaseOrigin ? [supabaseOrigin] : []), ...(isDev ? ["ws:", "wss:"] : [])],
         "frame-src": ["https://maps.google.com", "https://www.google.com"],
         "manifest-src": ["'self'"],
         "worker-src": ["'self'"],
