@@ -38,6 +38,7 @@ async function submit() {
       <label for="pw">{{ t("login.password") }}</label>
       <input id="pw" v-model="password" type="password" dir="ltr" autocomplete="current-password" required minlength="8" maxlength="200" />
       <p v-if="err" class="err-box" role="alert">{{ err }}</p>
+      <p style="text-align: end; margin: 10px 0 16px"><NuxtLink to="/admin/forgot-password" class="sm" style="color: var(--orange-ink); text-decoration: underline">Forgot password?</NuxtLink></p>
       <button class="btn btn-lg btn-dark" type="submit" :disabled="busy || !email || password.length < 8">{{ busy ? t("login.busy") : t("login.submit") }}</button>
     </form>
     <ToastHost />
