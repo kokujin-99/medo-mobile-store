@@ -1,0 +1,358 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "repair": "Repair",
+    "about": "About",
+    "contact": "Contact",
+    "favorites": "Saved",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "top": "Back to top",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Auto"
+  },
+  "common": {
+    "whatsapp": "WhatsApp",
+    "ask": "Ask on WhatsApp",
+    "askPrice": "Ask for price",
+    "askStock": "Ask for availability",
+    "askAny": "Ask us on WhatsApp",
+    "explore": "Explore products",
+    "requestRepair": "Request a repair",
+    "viewAll": "View all",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "error": "Something went wrong.",
+    "share": "Share",
+    "copied": "Link copied",
+    "save": "Save",
+    "saved": "Saved",
+    "unsave": "Remove from saved",
+    "new": "New",
+    "used": "Used",
+    "refurbished": "Refurbished",
+    "currency": "EGP",
+    "results": "no products | 1 product | {n} products",
+    "directions": "Directions",
+    "call": "Call",
+    "showMap": "Show map",
+    "mapNote": "Loads Google Maps. Google receives your IP address once you tap.",
+    "map": "Map",
+    "soon": "More locations coming soon",
+    "addressTbc": "Address to be confirmed. Ask on WhatsApp.",
+    "hours": "Hours"
+  },
+  "stock": {
+    "in_stock": "In stock",
+    "low": "Few left",
+    "out": "Out of stock",
+    "ask": "Ask for availability"
+  },
+  "home": {
+    "kicker": "Phones · Accessories · Repair",
+    "title": "Your mobile world. One trusted destination.",
+    "lead": "Shop smartphones, discover essential accessories, and get professional hardware and software maintenance for Android and iPhone.",
+    "why": [
+      "Phones and accessories in one place",
+      "Android and iPhone support",
+      "Hardware and software repair",
+      "Direct help on WhatsApp"
+    ],
+    "ticker": [
+      "Phone maintenance",
+      "Chargers & accessories",
+      "New & used phones",
+      "Ask on WhatsApp",
+      "Android & iPhone",
+      "Fast answers"
+    ],
+    "servicesTitle": "What we do",
+    "services": [
+      {
+        "t": "Mobile hardware repair",
+        "d": "Screen, battery, charging port and more, depending on the device and parts."
+      },
+      {
+        "t": "Software troubleshooting",
+        "d": "Startup problems, updates, app setup and data transfer."
+      },
+      {
+        "t": "Android & iPhone maintenance",
+        "d": "Diagnosis for both. Final price and time depend on the device."
+      },
+      {
+        "t": "Smartphone sales",
+        "d": "New and used smartphones, plus keypad phones."
+      },
+      {
+        "t": "Accessories & charging",
+        "d": "Chargers, cables, car chargers and audio accessories."
+      }
+    ],
+    "serviceMsg": "Hello MeDo Mobile Store, I’d like to ask about: {service}",
+    "catTitle": "Shop by category",
+    "featTitle": "Featured picks",
+    "featLead": "Hand-picked chargers, cables and audio from brands we trust.",
+    "repairTitle": "Broken screen? Battery drains?",
+    "repairLead": "Hardware and software maintenance for Android and iPhone. Diagnosis, price, parts and turnaround depend on your device and the issue.",
+    "stats": [
+      {
+        "n": "2",
+        "l": "branches in October"
+      },
+      {
+        "n": "50+",
+        "l": "accessories in stock"
+      },
+      {
+        "n": "7",
+        "l": "days a week on WhatsApp"
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Do you repair both Android and iPhone devices?",
+        "a": "Yes, we handle Android and iPhone maintenance. Message us your device model and the issue."
+      },
+      {
+        "q": "Do you offer hardware and software services?",
+        "a": "Yes. The exact service depends on your device and the issue."
+      },
+      {
+        "q": "Do you sell new and used phones?",
+        "a": "Yes. Ask us on WhatsApp what is currently available."
+      },
+      {
+        "q": "How can I check availability or pricing?",
+        "a": "Tap “Ask on WhatsApp” on any product and we’ll confirm the current price and availability."
+      },
+      {
+        "q": "How do I request a repair?",
+        "a": "Use the repair request. It prepares a WhatsApp message you review and send; the store then confirms."
+      },
+      {
+        "q": "Is every listed product always in stock?",
+        "a": "Not necessarily. Please confirm availability with the store before ordering."
+      }
+    ],
+    "visitTitle": "Visit us",
+    "visitLead": "Two branches in 6th of October City. Message the branch that suits you."
+  },
+  "products": {
+    "title": "Products",
+    "lead": "Prices and availability are confirmed on WhatsApp before you buy.",
+    "search": "Search products, brands, specs…",
+    "all": "All",
+    "allBrands": "All brands",
+    "brand": "Brand",
+    "condition": "Condition",
+    "anyCondition": "Any condition",
+    "category": "Category",
+    "sort": "Sort",
+    "sorts": {
+      "featured": "Featured",
+      "name": "Name (A–Z)",
+      "newest": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "popular": "Most viewed"
+    },
+    "clear": "Clear filters",
+    "empty": "No products match your search.",
+    "more": "Load more",
+    "filters": "Filters",
+    "phones": "Smartphones",
+    "acc": "Accessories",
+    "back": "Back to products",
+    "notFound": "Product not found.",
+    "price": "Price",
+    "availability": "Availability",
+    "reference": "Reference",
+    "storage": "Storage",
+    "specs": "Specs",
+    "description": "Details",
+    "related": "You may also like",
+    "gallery": "Product photos",
+    "photo": "Photo {n} of {total}",
+    "savedTitle": "Saved products",
+    "savedEmpty": "Nothing saved yet. Tap the heart on any product to keep it here.",
+    "recently": "Recently viewed",
+    "categoryLead": "Browse {category} at MeDo Mobile Store, 6th of October City. Ask for price and availability on WhatsApp."
+  },
+  "repair": {
+    "title": "Repair services",
+    "lead": "Hardware and software maintenance for Android and iPhone devices.",
+    "disclaimer": "Final diagnosis, price, parts availability and turnaround time depend on the device and the issue. We cannot promise data recovery or a specific repair outcome. Please request service only for devices you own or are authorized to repair.",
+    "hwTitle": "Hardware services",
+    "hw": [
+      "Screen replacement",
+      "Battery replacement",
+      "Charging port repair",
+      "Speaker and microphone repair",
+      "Camera repair",
+      "Buttons and connectors",
+      "Hardware diagnostics",
+      "Other repairs, depending on device condition and parts"
+    ],
+    "swTitle": "Software services",
+    "sw": [
+      "Software diagnostics",
+      "Operating system troubleshooting",
+      "Supported software updates",
+      "Compatible firmware installation",
+      "Bootloop and startup troubleshooting",
+      "App installation and setup",
+      "Data transfer and new-device setup"
+    ],
+    "howTitle": "How it works",
+    "how": [
+      {
+        "t": "Tell us the issue",
+        "d": "Device, model and what’s wrong — takes a minute."
+      },
+      {
+        "t": "We confirm on WhatsApp",
+        "d": "The branch replies with diagnosis options, price and timing."
+      },
+      {
+        "t": "Drop off or pickup",
+        "d": "Bring it in, or request pickup and return where available."
+      }
+    ],
+    "requestTitle": "Request a repair",
+    "privacy": "Please back up your data if possible. Never share passwords, PINs, lock patterns or recovery codes, and avoid unnecessary personal details."
+  },
+  "about": {
+    "title": "About us",
+    "lead": "MeDo Mobile Store is a local mobile phone and electronics business in 6th of October City, Egypt. We sell new and used smartphones, keypad phones, mobile accessories and audio products, and we offer hardware and software maintenance.",
+    "valuesTitle": "What you can count on",
+    "values": [
+      {
+        "t": "Straight answers",
+        "d": "Price and availability confirmed before you come."
+      },
+      {
+        "t": "Both platforms",
+        "d": "Android and iPhone, hardware and software."
+      },
+      {
+        "t": "Close to you",
+        "d": "Two branches in 6th of October City."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "lead": "Message us on WhatsApp about products, prices, availability and repair requests.",
+    "email": "Email",
+    "follow": "Follow us"
+  },
+  "wizard": {
+    "howContinue": "How would you like to continue?",
+    "howRepair": "How would you like us to repair it?",
+    "chooseBranch": "Choose a branch",
+    "contactBranch": "Contact a branch",
+    "delivery": "Delivery details",
+    "device": "Device details",
+    "review": "Review and continue",
+    "oAsk": "Ask about this product",
+    "oAskD": "Get price and availability on WhatsApp",
+    "oVisit": "Visit a branch",
+    "oVisitD": "Check the product with the branch before you come",
+    "oDelivery": "Request delivery",
+    "oDeliveryD": "Subject to branch confirmation",
+    "oStore": "Bring your device to us",
+    "oStoreD": "Visit the branch you choose",
+    "oPickup": "Request pickup & return",
+    "oPickupD": "We collect, repair and return it, if available in your area",
+    "change": "Change",
+    "branch": "Branch",
+    "method": "Method",
+    "product": "Product",
+    "area": "Area / neighborhood",
+    "address": "Address (optional)",
+    "name": "Name (optional)",
+    "phone": "Phone (optional)",
+    "notes": "Notes (optional)",
+    "deviceType": "Device type",
+    "deviceTypes": [
+      "Android",
+      "iPhone",
+      "Other"
+    ],
+    "deviceBrand": "Device brand",
+    "deviceModel": "Device model",
+    "issue": "Issue category",
+    "issues": [
+      "Screen",
+      "Battery",
+      "Charging",
+      "Audio",
+      "Camera",
+      "Software / OS",
+      "Other"
+    ],
+    "phoneReq": "Phone number",
+    "pickupTime": "Preferred collection time (optional)",
+    "required": "This field is required",
+    "badPhone": "Enter a valid phone number",
+    "notice": "This is a request, not a confirmed order or booking. The branch will confirm availability, price, delivery or pickup options, fees and timing. You review and send the message yourself.",
+    "stored": "We keep a copy of this request so the branch can follow up.",
+    "go": "Continue to WhatsApp",
+    "edit": "Edit",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "fallback": "If WhatsApp doesn’t open, message",
+    "preview": "Prefilled message",
+    "general": "Hello MeDo Mobile Store! I have a question.",
+    "mAsk": "Hello MeDo Mobile Store! I’m interested in {product}. Could you please confirm the current price and availability?",
+    "mVisit": "Hello MeDo Mobile Store! I’m interested in {product} and plan to visit {branch}. Could you please confirm the price and availability before I come?",
+    "mDelivery": "Hello MeDo Mobile Store! I’m interested in {product}. I would like to request delivery. My area is {area}. Please confirm availability, delivery options, and the total price.",
+    "mStore": "Hello MeDo Mobile Store! I would like to ask about phone repair. I plan to bring my device to {branch}.",
+    "mStore2": "Please confirm the repair cost and expected turnaround time.",
+    "mPickup": "Hello MeDo Mobile Store! I would like to request phone repair with pickup and return delivery.",
+    "mPickup2": "Please confirm whether pickup and return service is available in my area, the collection fee, the estimated repair cost, and the expected turnaround time.",
+    "lRef": "Reference",
+    "lAddress": "Address",
+    "lName": "Name",
+    "lPhone": "Phone",
+    "lNotes": "Notes",
+    "lDevice": "Device",
+    "lIssue": "Issue",
+    "lArea": "Area",
+    "lTime": "Preferred time",
+    "lBranch": "Branch"
+  },
+  "footer": {
+    "tagline": "Phones, accessories and mobile repair in 6th of October City, Egypt.",
+    "shop": "Shop",
+    "store": "Store",
+    "rights": "All rights reserved."
+  },
+  "seo": {
+    "homeTitle": "MeDo Mobile Store — Phones, Accessories & Repair in 6th of October",
+    "homeDesc": "Smartphones, chargers, cables, earbuds and Android & iPhone repair in 6th of October City, Egypt. Ask for price and availability on WhatsApp.",
+    "productsDesc": "Browse smartphones, chargers, cables and audio accessories at MeDo Mobile Store, 6th of October City. Prices confirmed on WhatsApp.",
+    "repairDesc": "Screen, battery, charging port and software repair for Android and iPhone in 6th of October City. Request a repair on WhatsApp.",
+    "aboutDesc": "MeDo Mobile Store — a local phone and electronics shop in 6th of October City, Egypt.",
+    "contactDesc": "Branches, WhatsApp numbers and directions for MeDo Mobile Store in 6th of October City, Egypt.",
+    "productDesc": "{name} at MeDo Mobile Store, 6th of October City. {specs} Ask for price and availability on WhatsApp."
+  },
+  "error": {
+    "404": "Page not found",
+    "404d": "The page you’re looking for moved or never existed.",
+    "500": "Something broke on our side",
+    "home": "Go home"
+  },
+  "img": {
+    "repair": "Technician repairing a smartphone at the MeDo workbench",
+    "support": "MeDo customer service — always here to help"
+  }
+}

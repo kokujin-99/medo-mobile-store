@@ -1,0 +1,41 @@
+{
+  "name": "medo-mobile-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:seed-sql": "node scripts/build-seed.mjs",
+    "admin:create": "node --env-file=.env scripts/create-admin.mjs",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^10.8.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.6.2",
+    "nuxt-security": "^2.7.0",
+    "sharp": "^0.35.6",
+    "vue": "latest",
+    "vue-router": "latest",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.0",
+    "vue-tsc": "latest"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "@parcel/watcher"
+    ]
+  },
+  "packageManager": "pnpm@10.33.0"
+}

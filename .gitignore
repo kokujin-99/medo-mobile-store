@@ -1,0 +1,14 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+.vercel/
+.DS_Store
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
