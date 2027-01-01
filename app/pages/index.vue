@@ -9,7 +9,7 @@ const img = useImg();
 const wizard = useWizard();
 const config = useRuntimeConfig();
 
-const { data: feat } = await useFetch<ProductList>("/api/products", { key: "featured", query: { featured: "1", per: 8 } });
+const { data: feat } = await useFetch<ProductList>("/api/products", { key: "featured", query: { featured: "1", per: 8 } });\nconst { data: heroConfig } = await useFetch<{title_en?:string;title_ar?:string;lead_en?:string;lead_ar?:string;core?:string;floating?:string[]}>("/api/homepage-hero", { key: "homepage-hero" });
 const featured = computed(() => feat.value?.items || []);
 const ringImgs = computed(() => featured.value.filter((p) => p.images[0]).slice(0, 7).map((p) => img(p.images[0]!.path)));
 
@@ -25,7 +25,11 @@ onMounted(() => {
   }, 4200);
 });
 onBeforeUnmount(() => clearInterval(timer));
-const core = computed(() => ringImgs.value[3 + idx.value] || ringImgs.value[0]);
+const heroImage = (path?: string) => !path ? "" : /^https?:\\/\\//i.test(path) || path.startsWith("/") ? path : img(path);
+const core = computed(() => heroImage(heroConfig.value?.core) || ringImgs.value[3 + idx.value] || ringImgs.value[0]);
+const satellites = computed(() => [0,1,2].map(i => heroImage(heroConfig.value?.floating?.[i]) || ringImgs.value[i] || "")); 
+const heroTitle = computed(() => (locale.value === "ar" ? heroConfig.value?.title_ar : heroConfig.value?.title_en) || t("home.title"));
+const heroLead = computed(() => (locale.value === "ar" ? heroConfig.value?.lead_ar : heroConfig.value?.lead_en) || t("home.lead"));
 
 const services = computed(() => tl<{ t: string; d: string }>("home.services"));
 const faq = computed(() => tl<{ q: string; a: string }>("home.faq"));
@@ -75,8 +79,8 @@ useHead(() => ({
       <div class="w hg">
         <div>
           <span class="chip-loc"><span class="dot"><AppIcon name="pin" /></span>{{ tx(site?.settings, "city") }}</span>
-          <h1>{{ t("home.title") }}</h1>
-          <p class="lead">{{ t("home.lead") }}</p>
+          <h1>{{ heroTitle }}</h1>
+          <p class="lead">{{ heroLead }}</p>
           <div class="row">
             <button type="button" class="btn btn-wa btn-lg" @click="wizard.general()"><AppIcon name="wa" /><span>{{ t("common.ask") }}</span></button>
             <NuxtLink class="btn btn-o btn-lg" :to="localePath('/products')">{{ t("common.explore") }} <AppIcon name="arrow" class="flip" /></NuxtLink>
@@ -90,7 +94,7 @@ useHead(() => ({
           <span class="orbit-ring" />
           <div class="orbit-core"><img v-if="core" :src="core" alt="" width="560" height="560" fetchpriority="high" :class="{ out: fading }" /></div>
           <div class="orbit-spin">
-            <figure v-for="(src, i) in ringImgs.slice(0, 3)" :key="i" class="orbit-sat"><img :src="src" alt="" width="200" height="200" loading="lazy" /></figure>
+            <figure v-for="(src, i) in satellites" :key="i" class="orbit-sat"><img :src="src" alt="" width="200" height="200" loading="lazy" /></figure>
           </div>
           <span class="orbit-badge"><span class="live" />{{ t("home.kicker") }}</span>
         </div>
